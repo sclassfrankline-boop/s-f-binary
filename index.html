@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SF BINARY</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d0b;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101914;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #26372c;
+}
+.logo{font-size:23px;font-weight:bold;color:#00e676}
+.logo span{color:white}
+.balance{
+ background:#18271e;
+ padding:10px;
+ border-radius:9px;
+ color:#00e676;
+ font-weight:bold;
+}
+.container{padding:15px;max-width:700px;margin:auto}
+.card{
+ background:#111a15;
+ border:1px solid #26372c;
+ border-radius:13px;
+ padding:15px;
+ margin-bottom:15px;
+}
+h3{margin:0 0 13px;color:#00e676}
+.small{color:#9ba99f;font-size:13px}
+.price{
+ font-size:30px;
+ font-weight:bold;
+ margin:10px 0;
+}
+.green{color:#00e676}
+.red{color:#ff5252}
+canvas{
+ width:100%;
+ height:220px;
+ display:block;
+}
+input{
+ width:100%;
+ padding:13px;
+ background:#080d0b;
+ border:1px solid #34473a;
+ border-radius:8px;
+ color:white;
+ margin:8px 0;
+ font-size:16px;
+}
+button{
+ border:0;
+ border-radius:8px;
+ padding:14px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.rise{background:#00c853;color:white;width:48%}
+.fall{background:#e53935;color:white;width:48%}
+.trade-buttons{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+.action{
+ background:#00c853;
+ color:white;
+ width:100%;
+ margin-top:8px;
+}
+.signal{
+ background:#14251a;
+ padding:13px;
+ border-radius:9px;
+ color:#00e676;
+ font-weight:bold;
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{
+ padding:11px 5px;
+ text-align:left;
+ border-bottom:1px solid #29352d;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#78877d;
+ font-size:12px;
+}
+nav{
+ display:flex;
+ justify-content:space-around;
+ background:#111a15;
+ padding:14px 4px;
+ position:sticky;
+ bottom:0;
+}
+nav a{
+ color:#aab6ad;
+ text-decoration:none;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SF <span>BINARY</span></div>
+ <div class="balance">
+ KSh <span id="balance">10000.00</span>
+ </div>
+</header>
+
+<div class="container">
+
+<!-- ACCOUNT -->
+<div class="card">
+ <h3>Welcome to SF Binary</h3>
+ <p class="small">Your demo trading platform</p>
+ <input id="username" placeholder="Enter your username">
+ <button class="action" onclick="login()">LOGIN / REGISTER</button>
+ <p class="small" id="welcome">Demo account not logged in</p>
+</div>
+
+<!-- MARKET -->
+<div class="card" id="market">
+ <h3>Market Overview</h3>
+ <div class="small">SF Synthetic Market (simulated)</div>
+ <div class="price" id="price">1.08450</div>
+ <div class="green" id="change">+0.00000</div>
+ <canvas id="chart" width="650" height="220"></canvas>
+ <div class="small">Simulated market prices — not live exchange data.</div>
+</div>
+
+<!-- AI -->
+<div class="card">
+ <h3>AI Deep Scanner</h3>
+ <div class="signal" id="signal">ANALYZING MARKET...</div>
+ <p class="small" id="analysis">Demo technical signal based on simulated price movement.</p>
+ <button class="action" onclick="scan()">SCAN MARKET</button>
+</div>
+
+<!-- TRADING -->
+<div class="card">
+ <h3>Place Demo Trade</h3>
+ <label class="small">Investment Amount (KSh)</label>
+ <input type="number" id="amount" value="100" min="10">
+ <p class="small">Trade duration: 15 seconds</p>
+ <div class="trade-buttons">
+  <button class="rise" onclick="trade('RISE')">RISE ↑</button>
+  <button class="fall" onclick="trade('FALL')">FALL ↓</button>
+ </div>
+ <p class="small">Potential payout: 80% profit if correct.</p>
+ <p class="small" id="tradeMessage">Ready to trade.</p>
+</div>
+
+<!-- HISTORY -->
+<div class="card">
+ <h3>Trade History</h3>
+ <table>
+ <thead>
+ <tr>
+ <th>Trade</th>
+ <th>Amount</th>
+ <th>Result</th>
+ </tr>
+ </thead>
+ <tbody id="history">
+ <tr><td colspan="3">No trades yet</td></tr>
+ </tbody>
+ </table>
+</div>
+
+<!-- TOURNAMENT -->
+<div class="card">
+ <h3>Practice Tournament</h3>
+ <p class="small">Demo leaderboard</p>
+ <table>
+ <tr><th>Rank</th><th>Player</th><th>Points</th></tr>
+ <tr><td>1</td><td>SF Trader</td><td>950</td></tr>
+ <tr><td>2</td><td>Green King</td><td>820</td></tr>
+ <tr><td>3</td><td>Pro Trader</td><td>700</td></tr>
+ </table>
+</div>
+
+<div class="card">
+ <h3>About SF Binary</h3>
+ <p class="small">
+ SF Binary is a demo trading platform for learning and practicing
+ trading with virtual money.
+ </p>
+ <p class="small">Version 1.0 | Demo mode</p>
+</div>
+
+</div>
+
+<nav>
+ <a href="#market">MARKET</a>
+ <a href="#market">CHART</a>
+ <a href="#amount">TRADE</a>
+ <a href="#history">HISTORY</a>
+</nav>
+
+<footer>
+ SF BINARY © 2026<br>
+ Demo trading only. No real deposits or withdrawals.
+</footer>
+
+<script>
+let balance = 10000;
+let price = 1.08450;
+let previousPrice = price;
+let candles = [];
+let trades = [];
+
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+
+for(let i=0;i<35;i++){
+ let p=price+(Math.random()-.5)*.003;
+ candles.push({
+  open:p,
+  close:p+(Math.random()-.5)*.001,
+  high:p+.0005,
+  low:p-.0005
+ });
+}
+
+function drawChart(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ ctx.strokeStyle="#25352b";
+ ctx.lineWidth=1;
+
+ for(let i=0;i<5;i++){
+  let y=i*50+10;
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(650,y);
+  ctx.stroke();
+ }
+
+ candles.forEach((c,i)=>{
+  let x=i*18+5;
+  let scale=45000;
+  let open=110-(c.open-1.084)*scale;
+  let close=110-(c.close-1.084)*scale;
+  let high=110-(c.high-1.084)*scale;
+  let low=110-(c.low-1.084)*scale;
+
+  ctx.strokeStyle=c.close>=c.open?"#00e676":"#ff5252";
+  ctx.fillStyle=ctx.strokeStyle;
+
+  ctx.beginPath();
+  ctx.moveTo(x+5,high);
+  ctx.lineTo(x+5,low);
+  ctx.stroke();
+
+  ctx.fillRect(
+   x,
+   Math.min(open,close),
+   10,
+   Math.max(2,Math.abs(close-open))
+  );
+ });
+}
+
+function updatePrice(){
+ previousPrice=price;
+ price+=(Math.random()-.49)*.0008;
+
+ candles.push({
+  open:previousPrice,
+  close:price,
+  high:Math.max(previousPrice,price)+.0001,
+  low:Math.min(previousPrice,price)-.0001
+ });
+
+ if(candles.length>35)candles.shift();
+
+ document.getElementById("price").textContent=price.toFixed(5);
+
+ let diff=price-previousPrice;
+ let change=document.getElementById("change");
+ change.textContent=(diff>=0?"+":"")+diff.toFixed(5);
+ change.className=diff>=0?"green":"red";
+
+ drawChart();
+}
+
+setInterval(updatePrice,1000);
+drawChart();
+
+function updateBalance(){
+ document.getElementById("balance").textContent=balance.toFixed(2);
+}
+
+function login(){
+ let name=document.getElementById("username").value.trim();
+
+ if(!name){
+  alert("Please enter a username");
+  return;
+ }
+
+ localStorage.setItem("sf_username",name);
+ document.getElementById("welcome").textContent="Welcome, "+name+"!";
+}
+
+let savedName=localStorage.getItem("sf_username");
+if(savedName){
+ document.getElementById("username").value=savedName;
+ document.getElementById("welcome").textContent="Welcome back, "+savedName+"!";
+}
+
+function scan(){
+ let trend=price-previousPrice;
+ let signal=document.getElementById("signal");
+ let analysis=document.getElementById("analysis");
+
+ if(trend>0){
+  signal.textContent="RISE ↑";
+  analysis.textContent="The latest simulated movement is upward.";
+ }else{
+  signal.textContent="FALL ↓";
+  analysis.textContent="The latest simulated movement is downward.";
+ }
+}
+
+function trade(direction){
+ let amount=Number(document.getElementById("amount").value);
+
+ if(!Number.isFinite(amount)||amount<10){
+  alert("Minimum demo trade is KSh 10");
+  return;
+ }
+
+ if(amount>balance){
+  alert("Insufficient demo balance");
+  return;
+ }
+
+ balance-=amount;
+ updateBalance();
+
+ let startPrice=price;
+
+ document.getElementById("tradeMessage").textContent=
+  direction+" trade placed. Waiting 15 seconds...";
+
+ setTimeout(()=>{
+  let won=direction==="RISE"
+   ?price>startPrice
+   :price<startPrice;
+
+  let result;
+  if(won){
+   let profit=amount*.80;
+   balance+=amount+profit;
+   result="WIN +"+profit.toFixed(2);
+  }else if(price===startPrice){
+   balance+=amount;
+   result="DRAW";
+  }else{
+   result="LOSS -"+amount.toFixed(2);
+  }
+
+  updateBalance();
+
+  document.getElementById("tradeMessage").textContent=
+   "Trade completed: "+result;
+
+  trades.unshift({
+   direction,
+   amount,
+   result
+  });
+
+  showHistory();
+
+ },15000);
+}
+
+function showHistory(){
+ let html="";
+
+ trades.slice(0,15).forEach(t=>{
+  let color=t.result.startsWith("WIN")?"green":
+   t.result==="DRAW"?"white":"red";
+
+  html+=`
+   <tr>
+    <td>${t.direction}</td>
+    <td>KSh ${t.amount.toFixed(2)}</td>
+    <td class="${color}">${t.result}</td>
+   </tr>`;
+ });
+
+ document.getElementById("history").innerHTML=
+  html||'<tr><td colspan="3">No trades yet</td></tr>';
+}
+
+</script>
+</body>
+</html>
